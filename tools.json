@@ -1,0 +1,43 @@
+[
+  {
+    "name": "swisstopo_places",
+    "description": "Find Swiss places, municipalities, addresses and landmarks by name via the swisstopo geoportal, with WGS84 coordinates and kind. Source: Federal Office of Topography swisstopo.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Place or address, e.g. \"Bern\", \"Bundesplatz 3 Bern\"."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max results (default 5, max 50)."
+        }
+      },
+      "required": [
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "swisstopo_municipality_at",
+    "description": "Identify the current Swiss municipality at a Swiss LV95 coordinate (E, N), with BFS number and canton. Source: Federal Office of Topography swisstopo.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "east": {
+          "type": "number",
+          "description": "LV95 easting, e.g. 2600000."
+        },
+        "north": {
+          "type": "number",
+          "description": "LV95 northing, e.g. 1200000."
+        }
+      },
+      "required": [
+        "east",
+        "north"
+      ]
+    }
+  }
+]
